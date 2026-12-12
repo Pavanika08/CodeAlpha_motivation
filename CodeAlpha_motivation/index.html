@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuoteBloom | Daily Inspiration</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- WELCOME PAGE -->
+<section id="welcomeScreen" class="welcome-screen">
+    <div class="welcome-top">
+        <div class="welcome-logo"><span>✿</span> QuoteBloom</div>
+        <span class="welcome-tag">YOUR DAILY INSPIRATION</span>
+    </div>
+
+    <div class="welcome-layout">
+        <div class="welcome-left">
+            <div class="welcome-label">
+                <span>✦</span> A LITTLE MAGIC IN EVERY WORD
+            </div>
+
+            <h1>Words that<br><span>touch your soul.</span></h1>
+
+            <p class="welcome-description">
+                Discover beautiful thoughts, meaningful quotes
+                and little reminders that make every day brighter.
+            </p>
+
+            <button id="startButton" class="welcome-button">
+                Explore QuoteBloom
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <div class="welcome-note">
+                <span>♡</span> Collect words. Create memories. Find inspiration.
+            </div>
+        </div>
+
+        <div class="welcome-right">
+            <div class="decor-circle circle-one"></div>
+            <div class="decor-circle circle-two"></div>
+            <div class="flower flower-one">✿</div>
+            <div class="flower flower-two">✽</div>
+            <div class="flower flower-three">❀</div>
+
+            <div class="welcome-quote-card">
+                <div class="card-top">
+                    <span class="mini-logo">✿</span>
+                    <span>QUOTE OF THE DAY</span>
+                </div>
+                <div class="welcome-quote-mark">“</div>
+                <h2>Let your dreams be bigger than your fears.</h2>
+                <div class="welcome-card-bottom">
+                    <span>— QuoteBloom Studio</span>
+                    <span class="heart-decoration">♡</span>
+                </div>
+            </div>
+
+            <div class="floating-note note-one">
+                <span>☀</span> Stay positive
+            </div>
+            <div class="floating-note note-two">
+                <span>♡</span> Keep blooming
+            </div>
+        </div>
+    </div>
+
+    <div class="welcome-footer">
+        <span>MADE FOR DREAMERS & STORYTELLERS</span>
+        <span>✦ BLOOM EVERY DAY ✦</span>
+    </div>
+</section>
+
+<!-- MAIN APP -->
+<div id="app" hidden>
+
+<header class="top-header">
+    <a href="#" class="brand" data-page="home">
+        <span class="brand-icon">✿</span> QuoteBloom
+    </a>
+    <span class="header-tag">A little inspiration daily</span>
+</header>
+
+<main class="main-container">
+
+<!-- HOME -->
+<section id="homePage" class="page active">
+
+    <div class="hero-section">
+        <div>
+            <span class="eyebrow">YOUR DAILY DOSE OF INSPIRATION</span>
+            <h1>Find words that<br><span>move you.</span></h1>
+            <p>Discover thoughts, feelings and little reminders for every day.</p>
+            <button class="primary-btn" id="exploreButton">Explore collection</button>
+        </div>
+        <div class="hero-decoration">❀</div>
+    </div>
+
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">A LITTLE REMINDER</span>
+                <h2>Quote of the Day</h2>
+            </div>
+            <span class="day-badge"><i class="fa-regular fa-sun"></i> Daily</span>
+        </div>
+
+        <div class="daily-card">
+            <span class="quote-mark">“</span>
+            <p id="dailyQuoteText">Loading...</p>
+            <span id="dailyQuoteAuthor" class="quote-author"></span>
+            <div class="quote-actions">
+                <button id="dailyFavourite" class="icon-btn" aria-label="Favourite">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+                <button id="dailyShare" class="icon-btn" aria-label="Share">
+                    <i class="fa-solid fa-share-nodes"></i>
+                </button>
+                <button id="dailyCopy" class="icon-btn" aria-label="Copy">
+                    <i class="fa-regular fa-copy"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">EXPLORE BY FEELING</span>
+                <h2>Browse Categories</h2>
+            </div>
+        </div>
+
+        <div class="category-grid">
+            <button class="category-card" data-category="Motivation"><span>🚀</span><strong>Motivation</strong></button>
+            <button class="category-card" data-category="Happiness"><span>☀️</span><strong>Happiness</strong></button>
+            <button class="category-card" data-category="Love"><span>♡</span><strong>Love</strong></button>
+            <button class="category-card" data-category="Friendship"><span>🌷</span><strong>Friendship</strong></button>
+            <button class="category-card" data-category="Success"><span>⭐</span><strong>Success</strong></button>
+            <button class="category-card" data-category="Study"><span>📚</span><strong>Study</strong></button>
+            <button class="category-card" data-category="Sad"><span>🌧️</span><strong>Sad</strong></button>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">A SURPRISE FOR YOU</span>
+                <h2>Random Inspiration</h2>
+            </div>
+            <button id="newRandomQuote" class="text-btn">
+                <i class="fa-solid fa-rotate"></i> New quote
+            </button>
+        </div>
+        <div id="randomQuoteContainer"></div>
+    </section>
+
+    <section class="section" id="allQuotesSection">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">WORDS TO KEEP</span>
+                <h2>Explore Quotes</h2>
+            </div>
+        </div>
+
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="searchInput" type="search" placeholder="Search quotes, authors or categories..." autocomplete="off">
+            <button id="clearSearch" aria-label="Clear search">×</button>
+            <div id="suggestions" class="suggestions" hidden></div>
+        </div>
+
+        <p id="resultsLabel" class="results-label">All quotes</p>
+        <div id="quotesGrid" class="quotes-grid"></div>
+    </section>
+</section>
+
+<!-- SEARCH -->
+<section id="searchPage" class="page">
+    <div class="page-heading">
+        <span class="eyebrow">FIND YOUR WORDS</span>
+        <h1>Search Quotes</h1>
+        <p>Search by quote, author or category.</p>
+    </div>
+    <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="pageSearchInput" type="search" placeholder="What are you looking for?" autocomplete="off">
+        <button id="clearPageSearch" aria-label="Clear search">×</button>
+        <div id="pageSuggestions" class="suggestions" hidden></div>
+    </div>
+    <div id="searchResults" class="quotes-grid"></div>
+</section>
+
+<!-- FAVOURITES -->
+<section id="favoritesPage" class="page">
+    <div class="page-heading">
+        <span class="eyebrow">YOUR PERSONAL COLLECTION</span>
+        <h1>Favourite Quotes ♡</h1>
+        <p>All the words you want to keep close.</p>
+    </div>
+    <div id="favoritesGrid" class="quotes-grid"></div>
+</section>
+
+<!-- PROFILE -->
+<section id="profilePage" class="page">
+    <div class="page-heading">
+        <span class="eyebrow">YOUR LITTLE SPACE</span>
+        <h1>My Profile</h1>
+        <p>Make QuoteBloom feel like yours.</p>
+    </div>
+
+    <div class="profile-card">
+        <div class="avatar" id="profileAvatar">Q</div>
+        <h2 id="profileDisplayName">Quote Lover</h2>
+        <p id="profileDisplayBio">Collecting little moments of inspiration.</p>
+        <button id="editProfileButton" class="outline-btn">
+            <i class="fa-solid fa-pen"></i> Edit profile
+        </button>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <strong id="favoriteCount">0</strong>
+            <span>Favourites</span>
+        </div>
+        <div class="stat-card">
+            <strong id="viewedCount">0</strong>
+            <span>Explored</span>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="section-heading"><h2>Recently Viewed</h2></div>
+        <div id="recentGrid" class="quotes-grid"></div>
+    </section>
+</section>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+    <button class="nav-item active" data-page="home">
+        <i class="fa-solid fa-house"></i><span>Home</span>
+    </button>
+    <button class="nav-item" data-page="search">
+        <i class="fa-solid fa-magnifying-glass"></i><span>Search</span>
+    </button>
+    <button class="nav-item" data-page="favorites">
+        <i class="fa-regular fa-heart"></i><span>Favourites</span>
+    </button>
+    <button class="nav-item" data-page="profile">
+        <i class="fa-regular fa-user"></i><span>Profile</span>
+    </button>
+</nav>
+</div>
+
+<!-- SHARE MODAL -->
+<div id="shareModal" class="modal" hidden>
+    <div class="modal-content">
+        <button class="modal-close" id="closeShareModal" aria-label="Close">×</button>
+        <span class="eyebrow">SPREAD THE INSPIRATION</span>
+        <h2>Share this quote</h2>
+        <p id="sharePreview" class="share-preview"></p>
+        <div class="share-options">
+            <button id="whatsappShare" class="share-option whatsapp">
+                <i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span>
+            </button>
+            <button id="instagramShare" class="share-option instagram">
+                <i class="fa-brands fa-instagram"></i><span>Instagram</span>
+            </button>
+            <button id="otherShare" class="share-option other">
+                <i class="fa-solid fa-share-nodes"></i><span>Other apps</span>
+            </button>
+            <button id="copyShare" class="share-option copy-option">
+                <i class="fa-regular fa-copy"></i><span>Copy quote</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div id="profileModal" class="modal" hidden>
+    <div class="modal-content">
+        <button class="modal-close" id="closeProfileModal" aria-label="Close">×</button>
+        <span class="eyebrow">MAKE IT YOURS</span>
+        <h2>Edit your profile</h2>
+        <label for="profileNameInput">Your name</label>
+        <input id="profileNameInput" type="text" maxlength="35" placeholder="Enter your name">
+        <label for="profileBioInput">Your bio</label>
+        <textarea id="profileBioInput" maxlength="100" placeholder="Write something about yourself"></textarea>
+        <button id="saveProfileButton" class="primary-btn full-btn">Save profile</button>
+    </div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
